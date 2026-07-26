@@ -17,7 +17,6 @@ if (!isset($_SESSION['ADMIN_USER'])) {
 //セッション情報を取得
 $admin_user = $_SESSION['ADMIN_USER'];
 $error = array();
-$users = array();
 $complete_message = '';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -64,44 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     $user_password = $_POST['user_password'] ?? '';
 
     //ボタンアクションの判定処理
-    if ($_POST['action'] === '退会') {
-
-        try {
-            //トランザクション
-            $pdo->beginTransaction();
-            //SQL
-            //usersTBLから削除
-            $sql1 = 'delete from users where id = :id';
-            $stmt = $pdo->prepare($sql1);
-            $stmt->execute(array(':id'=>$id));
-
-            //weather_settingTBLから削除
-            $sql2 = 'delete from weather_setting where user_id = :id';
-            $stmt = $pdo->prepare($sql2);
-            $stmt->execute(array(':id'=>$id));
-
-            //cron_logTBLから削除
-            $sql3 = 'delete from cron_log where user_id = :id';
-            $stmt = $pdo->prepare($sql3);
-            $stmt->execute(array(':id'=>$id));
-
-            //全ての処理が問題なければ実行
-            $pdo->commit();
-
-            $complete_message = 'ユーザー情報を削除しました。';
-
-            //一覧画面へ遷移
-            header('Location:'.SITE_URL.'/admin_user_list.php');
-            unset($pdo);
-            exit;
-        } catch (Exception $e) {
-            //エラーの場合は処理を取り消す
-            $pdo->rollBack();
-
-            error_log($e->getMessage());
-            exit('システムエラーが発生しました。');
-        }
-    } elseif ($_POST['action'] === '変更') {
+    if ($_POST['action'] === '変更') {
         //ユーザ情報が登録されていない場合は以下を表示
         //ユーザ名のバリデーションチェック
         if (empty($user_name)) {
@@ -141,7 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
                             ));
                 $complete_message = 'ユーザー情報が変更されました。';
                 //更新後リダイレクト
-                header('Location: admin_user_edit.php?id='.$id.'complete=1');
+                header('Location: admin_user_edit.php?id='.$id.'&complete=1');
 
                 unset($pdo);
             } else {
@@ -163,7 +125,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
                             ));
                 $complete_message = 'ユーザー情報が変更されました。';
                 //更新後リダイレクト
-                header('Location: admin_user_edit.php?complete=1');
+                header('Location: admin_user_edit.php?id='.$id.'&complete=1');
 
                 unset($pdo);
             }
@@ -176,7 +138,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 <html lang="ja">
     <head>
         <meta charset="utf-8" />
-        <title>お知らせ登録ページ | <?php echo SERVICE_NAME; ?></title>
+        <title>ユーザー情報編集 | <?php echo SERVICE_NAME; ?></title>
         <meta name="description" content="登録した地域のお天気情報を自動で取得、通知できるシステム。自動投稿システム" />
         <meta name="keywords" content="自動通知" />
         <link href="../css/bootstrap.min.css" rel="stylesheet">
@@ -233,12 +195,17 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
                     <input type="submit" name="action" class="btn btn-primary btn-block" value="変更" />
                 </div><!-- form-group -->
 
-                <div class="form-group">
-                    <input type="submit" name="action" class="btn btn-danger btn-block" value="退会" onclick="return confirm('本当に退会しますか？')" />
-                </div><!-- form-group -->
                 <!-- トークンをPOSTで送信 -->
                 <input type="hidden" name="token" value="<?php echo xss($_SESSION['sstoken']); ?>" />
             </form>
+
+            <!-- 退会フォーム -->
+            <form action="admin_user_delete.php" method="POST">
+                <input type="hidden" name="id" value="<?php echo xss($id); ?>">
+                <input type="hidden" name="token" value="<?php echo xss($_SESSION['sstoken']); ?>" />
+                <input type="submit" name="action" class="btn btn-danger btn-block" value="退会" onclick="return confirm('本当に退会しますか？')">
+            </form><br >
+
             <a href="./admin_user_list.php">戻る</a>
 
             <hr>
