@@ -153,7 +153,13 @@ function delete_auto_login($c_key) {
     unset($pdo);
 
     //Cookieを削除
-    setcookie('WEATHER', '', time()-86400, COOKIE_PATH);
+    setcookie('WEATHER', '', [
+        'expires'=>time()-3600,
+        'path'=>COOKIE_PATH,
+        'secure'=>COOKIE_SECURE,
+        'httponly'=>true,
+        'samesite'=>'Lax'
+    ]);
 }
 
 //天気情報(NULLもしくは意図的なデータ無表記を統一)

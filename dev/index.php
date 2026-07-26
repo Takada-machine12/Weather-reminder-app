@@ -143,7 +143,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             $token_hash = hash('sha256', $c_key);
 
             //Cookie情報保存
-            setcookie('WEATHER',$c_key,time()+3600*24*365,COOKIE_PATH);
+            setcookie('WEATHER',$c_key,[
+                'expires'=>time()+3600*24*365,
+                'path'=>COOKIE_PATH,
+                'secure'=>COOKIE_SECURE, //HTTPS通信の時だけ(本番時はtrueに変更)
+                'httponly'=>true, //HTTPからのみアクセス可能に、JavascriptからCookieを読ませないように
+                'samesite'=>'Lax' //CSRF対策
+            ]);
 
             //DB登録
             $sql = 'insert into auto_login (user_id,c_key,expire,created_at,updated_at) values (:user_id,:c_key,:expire,now(),now())';
