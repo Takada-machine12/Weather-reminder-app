@@ -1,7 +1,4 @@
 <?php
-//エラーメッセージ表示処理
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
 //ファイルをインポート
 require_once('config.php');
 require_once('functions.php');
@@ -121,7 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             <h1>通知時間設定</h1>
             <?php if ($complete_message): ?>
                 <div class="alert alert-success">
-                    <?php echo $complete_message; ?>
+                    <?php echo xss($complete_message); ?>
                 </div>
             <?php endif; ?>
             <div class="alert alert-info">
@@ -132,14 +129,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
                 <div class="form-group <?php if(!empty($error['delivery_hour_am'])) {echo "has-error";} ?>">
                     <label>午前の通知時間</label>
                     <?php echo arrayToSelect("delivery_hour_am", $delivery_hours_am, $user['delivery_hour_am']); ?>
-                    <span class="help-block"><?php echo $error['delivery_hour_am'] ?? ''; ?></span>
+                    <span class="help-block"><?php echo xss($error['delivery_hour_am'] ?? ''); ?></span>
                 </div><!-- form-group -->
 
                 <!-- 午後の通知時間設定 -->
                 <div class="form-group <?php if(!empty($error['delivery_hour_pm'])) {echo "has-error";} ?>">
                     <label>午後の通知時間</label>
                     <?php echo arrayToSelect("delivery_hour_pm", $delivery_hours_pm, $user['delivery_hour_pm']); ?>
-                    <span class="help-block"><?php echo $error['delivery_hour_pm'] ?? ''; ?></span>
+                    <span class="help-block"><?php echo xss($error['delivery_hour_pm'] ?? ''); ?></span>
                 </div><!-- form-group -->
 
                 <div class="form-group">

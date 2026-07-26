@@ -1,7 +1,4 @@
 <?php
-//エラーメッセージ表示処理
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
 //ファイルをインポート
 require_once('config.php');
 require_once('functions.php');
@@ -103,7 +100,7 @@ $cron_message = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <div class="container">
             <h1>MENU</h1>
             <p>
-                <h4>ようこそ、<?php echo $_SESSION['USER']['user_name']; ?>さん!</h4>
+                <h4>ようこそ、<?php echo xss($_SESSION['USER']['user_name']); ?>さん!</h4>
             </p>
             <div class="panel panel-default">
                 <div class="panel-heading">

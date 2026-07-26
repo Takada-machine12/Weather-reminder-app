@@ -1,7 +1,4 @@
 <?php
-//エラーメッセージ表示処理
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
 //ファイルをインポート
 require_once('config.php');
 require_once('functions.php');
@@ -16,6 +13,7 @@ if (!isset($_SESSION['USER'])) {
 }
 
 $user = $_SESSION['USER'];
+//変数初期化
 $weather_info = array();
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {

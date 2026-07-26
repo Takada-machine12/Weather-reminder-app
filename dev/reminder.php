@@ -1,7 +1,4 @@
 <?php
-//エラーメッセージ表示処理
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
 //ファイルをインポート
 require_once('config.php');
 require_once('functions.php');
@@ -95,12 +92,12 @@ unset($pdo);
                 <div class="form-group <?php echo !empty($error['user_email']) ? 'has-error':''; ?>">
                     <label>メールアドレス</label>
                     <input type="text" name="user_email" class="form-control" value="<?php echo xss($user_email); ?>" />
-                    <span class="help-block"><?php echo $error['user_email'] ?? ''; ?></span>
+                    <span class="help-block"><?php echo xss($error['user_email'] ?? ''); ?></span>
                 </div><!-- form-group -->
 
                 <div class="form-group <?php echo !empty($error['mail']) ? 'has-error':''; ?>">
                     <input type="submit" class="btn btn-primary btn-block" value="パスワードをリセットする" />
-                    <span class="help-block"><?php echo $error['mail'] ?? ''; ?></span>
+                    <span class="help-block"><?php echo xss($error['mail'] ?? ''); ?></span>
                 </div><!-- form-group -->
                 <!-- トークンをPOSTで送信 -->
                 <input type="hidden" name="token" value="<?php echo xss($_SESSION['sstoken']); ?>" />

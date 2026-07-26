@@ -1,7 +1,4 @@
 <?php
-//エラーメッセージ表示処理
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
 //ファイルをインポート
 require_once('config.php');
 require_once('functions.php');
@@ -106,7 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             <h1>お知らせ登録画面</h1>
             <?php if ($complete_message): ?>
                 <div class="alert alert-success">
-                    <?php echo $complete_message; ?>
+                    <?php echo xss($complete_message); ?>
                 </div>
             <?php endif; ?>
             <div class="alert alert-info">
@@ -116,7 +113,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
                 <div class="form-group <?php if(!empty($error['news_text'])) {echo "has-error";} ?>">
                     <label>ユーザーへのお知らせ</label>
                     <textarea class="form-control" name="news_text" placeholder="ユーザーへのお知らせ"><?php echo xss($news_text['news_text'] ?? ''); ?></textarea>
-                    <span class="help-block"><?php echo $error['news_text'] ?? ''; ?></span>
+                    <span class="help-block"><?php echo xss($error['news_text'] ?? ''); ?></span>
                 </div><!-- form-group -->
 
                 <div class="form-group">

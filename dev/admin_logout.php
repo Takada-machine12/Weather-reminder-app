@@ -1,9 +1,8 @@
 <?php
-//ファイルをインポート
-require_once('config.php');
-require_once('functions.php');
 //Session宣言
 session_start();
+require_once('config_local.php');
+require_once('functions.php');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
@@ -12,7 +11,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 //CSRF対策
 checkToken();
-
 //セッション削除
 $_SESSION = [];
 

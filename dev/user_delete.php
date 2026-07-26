@@ -1,7 +1,4 @@
 <?php
-//エラーメッセージ表示処理
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
 //ファイルをインポート
 require_once('config.php');
 require_once('functions.php');
@@ -13,6 +10,9 @@ if (!isset($_SESSION['USER'])) {
     header('Location:'.SITE_URL.'/index.php');
     exit;
 }
+
+//CSRF対策
+checkToken();
 
 $user = $_SESSION['USER'];
 
@@ -48,8 +48,6 @@ try {
     //全ての処理が問題なければ実行
     $pdo->commit();
 
-    $complete_message = 'ユーザー情報を削除しました。';
-
     $_SESSION = [];
 
     //Cookie無効化
@@ -58,6 +56,11 @@ try {
     }
     //Session破棄
     session_destroy();
+    //自動ログインCookieも削除
+    if (!empty($_COOKIE['WEATHER'])) {
+        delete_auto_login($_COOKIE['WEATHER']);
+    }
+
     header('Location:'.SITE_URL.'/user_delete_complete.php');
     exit;
 } catch (Exception $e) {

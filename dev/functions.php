@@ -1,10 +1,5 @@
 <?php
 //エラーメッセージ表示処理
-
-use PhpXmlRpc\Helper\Charset;
-
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
 //ファイルをインポート
 require_once('config.php');
 
@@ -78,15 +73,15 @@ function getAdmin($admin_account, $admin_password, $pdo) {
 
 //通知時間の設定
 function arrayToSelect($inputName,$srcArray,$selectedIndex="") {
-    $temphtml = '<select class="form-control" name="'.$inputName.'">'.PHP_EOL;
+    $temphtml = '<select class="form-control" name="'.xss($inputName).'">'.PHP_EOL;
 
     foreach($srcArray as $key=>$val) {
         if ($selectedIndex == $key) {
-            $selectedText = 'selected="selected"';
+            $selectedText = ' selected="selected"';
         } else {
             $selectedText = '';
         }
-        $temphtml .= '<option value="'.$key.'"'.$selectedText.'>'.$val.'</option>'.PHP_EOL;
+        $temphtml .= '<option value="'.xss($key).'"'.$selectedText.'>'.xss($val).'</option>'.PHP_EOL;
     }
 
     $temphtml .= '</select>'.PHP_EOL;
@@ -154,7 +149,7 @@ function delete_auto_login($c_key) {
 
     //Cookieを削除
     setcookie('WEATHER', '', [
-        'expires'=>time()-3600,
+        'expires'=>time()-86400,
         'path'=>COOKIE_PATH,
         'secure'=>COOKIE_SECURE,
         'httponly'=>true,
