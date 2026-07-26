@@ -1,7 +1,4 @@
 <?php
-//エラーメッセージ表示処理
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
 //ファイルをインポート
 require_once('config.php');
 ?>

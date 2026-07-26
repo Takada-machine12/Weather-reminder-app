@@ -1,7 +1,4 @@
 <?php
-//エラーメッセージ表示処理
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
 //ファイルをインポート
 require_once('config.php');
 require_once('functions.php');
@@ -256,13 +253,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
                                 <div class="form-group <?php echo !empty($error['user_email']) ? 'has-error':''; ?>">
                                     <label>メールアドレス</label>
                                     <input type="email" class="form-control" name="user_email" value="<?php echo xss($user_email ?? ''); ?>" placeholder="メールアドレス" />
-                                    <span class="help-block"><?php echo $error['user_email'] ?? ''; ?></span>
+                                    <span class="help-block"><?php echo xss($error['user_email'] ?? ''); ?></span>
                                 </div><!-- form-group -->
 
                                 <div class="form-group <?php echo !empty($error['user_password']) ? 'has-error':''; ?>">
                                     <label>パスワード</label>
                                     <input type="password" class="form-control" name="user_password" placeholder="パスワード" />
-                                    <span class="help-block"><?php echo $error['user_password'] ?? ''; ?></span>
+                                    <span class="help-block"><?php echo xss($error['user_password'] ?? ''); ?></span>
                                 </div><!-- form-group -->
 
                                 <div class="form-group">
@@ -291,13 +288,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
                                 <div class="form-group <?php echo !empty($error['admin_account']) ? 'has-error':''; ?>">
                                     <label>管理者アカウント名</label>
                                     <input type="text" class="form-control" name="admin_account" value="<?php echo xss($admin_account ?? ''); ?>" placeholder="管理者アカウント名" />
-                                    <span class="help-block"><?php echo $error['admin_account'] ?? ''; ?></span>
+                                    <span class="help-block"><?php echo xss($error['admin_account'] ?? ''); ?></span>
                                 </div><!-- form-group -->
 
                                 <div class="form-group <?php echo !empty($error['admin_password']) ? 'has-error':''; ?>">
                                     <label>管理者パスワード</label>
                                     <input type="password" class="form-control" name="admin_password" placeholder="管理者パスワード" />
-                                    <span class="help-block"><?php echo $error['admin_password'] ?? ''; ?></span>
+                                    <span class="help-block"><?php echo xss($error['admin_password'] ?? ''); ?></span>
                                 </div><!-- form-group -->
 
                                 <div class="form-group">

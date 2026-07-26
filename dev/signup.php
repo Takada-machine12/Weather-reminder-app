@@ -1,7 +1,4 @@
 <?php
-//エラーメッセージ表示処理
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
 //ファイルをインポート
 require_once('config.php');
 require_once('functions.php');
@@ -123,19 +120,19 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
                 <div class="form-group <?php echo !empty($error['user_name']) ? 'has-error':''; ?>">
                     <label>氏名</label>
                     <input type="text" name="user_name" class="form-control" value="<?php echo xss($user_name ?? ''); ?>" placeholder="氏名" />
-                    <span class="help-block"><?php echo $error['user_name'] ?? ''; ?></span>
+                    <span class="help-block"><?php echo xss($error['user_name'] ?? ''); ?></span>
                 </div><!-- form-group -->
 
                 <div class="form-group <?php echo !empty($error['user_email']) ? 'has-error':''; ?>">
                     <label>メールアドレス</label>
                     <input type="email" name="user_email" class="form-control" value="<?php echo xss($user_email ?? ''); ?>" placeholder="メールアドレス" />
-                    <span class="help-block"><?php echo $error['user_email'] ?? ''; ?></span>
+                    <span class="help-block"><?php echo xss($error['user_email'] ?? ''); ?></span>
                 </div><!-- form-group -->
 
                 <div class="form-group <?php echo !empty($error['user_password']) ? 'has-error':''; ?>">
                     <label>パスワード</label>
                     <input type="password" name="user_password" class="form-control" value="" placeholder="パスワード" />
-                    <span class="help-block"><?php echo $error['user_password'] ?? ''; ?></span>
+                    <span class="help-block"><?php echo xss($error['user_password'] ?? ''); ?></span>
                 </div><!-- form-group -->
 
                 <div class="form-group">

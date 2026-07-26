@@ -1,7 +1,4 @@
 <?php
-//エラーメッセージ表示処理
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
 //ファイルをインポート
 require_once('config.php');
 require_once('functions.php');
@@ -56,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     //CSRF対策
     checkToken();
 
-    $pref_no = (int)($_POST['pref']) ?? 99; //デフォルトは99
+    $pref_no = (int)($_POST['pref'] ?? 99); //デフォルトは99
     $city = $cities[$pref_no] ?? 99;
 
     //「決定」ボタンと「登録」ボタンで処理内容を分ける
@@ -134,7 +131,7 @@ unset($pdo);
             <h1>地域登録画面</h1>
             <?php if ($complete_message): ?>
                 <div class="alert alert-success">
-                    <?php echo $complete_message; ?>
+                    <?php echo xss($complete_message); ?>
                 </div>
             <?php endif; ?>
             <div class="alert alert-info">
@@ -145,7 +142,7 @@ unset($pdo);
                 <div class="form-group <?php if(!empty($error['prefecture'])) {echo "has-error";} ?>">
                     <label>お住まいの地域を設定(都道府県)</label>
                     <?php echo arrayToSelect('pref', $prefectures, $pref_no); ?>
-                    <span class="help-block"><?php echo $error['prefecture'] ?? ''; ?></span>
+                    <span class="help-block"><?php echo xss($error['prefecture'] ?? ''); ?></span>
                     <button name="select" class="btn" type="submit">決定</button>
                 </div><!-- form-group -->
 
@@ -153,12 +150,12 @@ unset($pdo);
                 <div class="form-group <?php if(!empty($error['city'])) {echo "has-error";} ?>">
                     <label>お住まいの地域を設定(市区町村)</label>
                     <?php echo arrayToSelect('city', $city, $pref_no); ?>
-                    <span class="help-block"><?php echo $error['city'] ?? ''; ?></span>
+                    <span class="help-block"><?php echo xss($error['city'] ?? ''); ?></span>
                 </div><!-- form-group -->
 
                 <div class="form-group <?php if(!empty($error['register_city'])) {echo "has-error";}?>">
                     <input type="submit" name="register" class="btn btn-success btn-block" value="登録" />
-                    <span class="help-block"><?php echo $error['register_city'] ?? ''; ?></span>
+                    <span class="help-block"><?php echo xss($error['register_city'] ?? ''); ?></span>
                 </div><!-- form-group -->
                 <!-- トークンをPOSTで送信 -->
                 <input type="hidden" name="token" value="<?php echo xss($_SESSION['sstoken'] ?? ''); ?>" />

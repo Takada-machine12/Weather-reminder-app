@@ -1,7 +1,4 @@
 <?php
-//エラーメッセージ表示処理
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
 //ファイルをインポート
 require_once('config.php');
 require_once('functions.php');
@@ -14,8 +11,8 @@ if (!isset($_SESSION['ADMIN_USER'])) {
     exit;
 }
 
-//セッション情報を取得
-$admin_user = $_SESSION['ADMIN_USER'];
+//CSRF対策
+checkToken();
 
 $id = (int)($_POST['id'] ?? 0);
 
