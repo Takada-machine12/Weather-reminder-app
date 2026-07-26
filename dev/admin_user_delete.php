@@ -44,7 +44,7 @@ try {
     //全ての処理が問題なければ実行
     $pdo->commit();
 
-    //ユーザー退会処理完了画面へ遷移
+    //ユーザー削除処理完了画面へ遷移
     header('Location:'.SITE_URL.'/admin_user_delete_complete.php');
     unset($pdo);
     exit;

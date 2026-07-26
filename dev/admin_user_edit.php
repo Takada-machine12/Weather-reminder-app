@@ -199,11 +199,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
                 <input type="hidden" name="token" value="<?php echo xss($_SESSION['sstoken']); ?>" />
             </form>
 
-            <!-- 退会フォーム -->
+            <!-- 削除フォーム -->
             <form action="admin_user_delete.php" method="POST">
                 <input type="hidden" name="id" value="<?php echo xss($id); ?>">
                 <input type="hidden" name="token" value="<?php echo xss($_SESSION['sstoken']); ?>" />
-                <input type="submit" name="action" class="btn btn-danger btn-block" value="退会" onclick="return confirm('本当に退会しますか？')">
+                <input type="submit" name="action" class="btn btn-danger btn-block" value="削除" onclick="return confirm('本当に削除しますか？')">
             </form><br >
 
             <a href="./admin_user_list.php">戻る</a>

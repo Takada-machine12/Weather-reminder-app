@@ -10,7 +10,7 @@ require_once('functions.php');
 <html lang="ja">
     <head>
         <meta charset="utf-8" />
-        <title>退会完了 | <?php echo SERVICE_NAME; ?></title>
+        <title>ユーザー情報削除完了 | <?php echo SERVICE_NAME; ?></title>
         <meta name="description" content="登録した地域のお天気情報を自動で取得、通知できるシステム。自動投稿システム" />
         <meta name="keywords" content="自動通知" />
         <link href="../css/bootstrap.min.css" rel="stylesheet">
