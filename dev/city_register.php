@@ -82,7 +82,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
             //天気情報取得関数呼び出し
             //DBへデータを格納
-            updateWeatherData($user['id'],$_POST['city'],$pdo);
+            $service = new WeatherApiService($user['id'], $_POST['city'], $pdo);
+            $service->run();
 
             $complete_message = '地域の登録が完了しました。';
         } else {
