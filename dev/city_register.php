@@ -111,7 +111,7 @@ unset($pdo);
         <div class="nav navbar-inverse navbar-fixed-top">
             <div class="navbar-inner">
                 <div class="container">
-                    <a class="navbar-brand" href="<?php echo SITE_URL; ?>"><?php echo SERVICE_SHORT_NAME; ?></a>
+                    <a class="navbar-brand" href="<?php echo SITE_URL.'/home.php'; ?>"><?php echo SERVICE_SHORT_NAME; ?></a>
                     <ul class="nav navbar-nav">
                         <li class="active"><a href="./city_register.php">地域登録</a></li>
                         <li><a href="./weather_list.php">お天気情報一覧</a></li>
