@@ -71,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 <html lang="ja">
     <head>
         <meta charset="utf-8" />
-        <title>お知らせ登録ページ | <?php echo SERVICE_NAME; ?></title>
+        <title>お知らせ登録画面 | <?php echo SERVICE_NAME; ?></title>
         <meta name="description" content="登録した地域のお天気情報を自動で取得、通知できるシステム。自動投稿システム" />
         <meta name="keywords" content="自動通知" />
         <link href="../css/bootstrap.min.css" rel="stylesheet">
@@ -87,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
                     <a class="navbar-brand" href="<?php echo SITE_URL; ?>"><?php echo SERVICE_SHORT_NAME; ?></a>
                     <ul class="nav navbar-nav">
                         <li class="active"><a href="./admin_user_news.php">お知らせ登録</a></li>
-                        <li><a href="./admin_user_list.php">ユーザー登録一覧</a></li>
+                        <li><a href="./admin_user_list.php">ユーザー登録情報一覧</a></li>
                         <li>
                             <form action="admin_logout.php" method="POST">
                                 <input type="hidden" name="token" value="<?php echo xss($_SESSION['sstoken']); ?>">

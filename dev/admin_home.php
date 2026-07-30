@@ -57,7 +57,7 @@ setToken();
                     <p class="list-group-item-text">ユーザーへのお知らせを登録</p>
                 </a>
                 <a href="admin_user_list.php" class="list-group-item">
-                    <h4 class="list-group-item-heading">ユーザー登録一覧</h4>
+                    <h4 class="list-group-item-heading">ユーザー登録情報一覧</h4>
                     <p class="list-group-item-text">登録されているユーザーの一覧を表示</p>
                 </a>
             </div><!-- list-group -->
