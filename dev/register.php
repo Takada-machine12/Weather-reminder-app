@@ -14,7 +14,6 @@ if (!isset($_SESSION['USER'])) {
 
 $user = $_SESSION['USER'];
 
-$error = array();
 $complete_message = '';
 
 //通知時間設定
@@ -126,17 +125,15 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             </div>
             <form method="POST" class="panel panel-default panel-body">
                 <!-- 午前の通知時間設定 -->
-                <div class="form-group <?php if(!empty($error['delivery_hour_am'])) {echo "has-error";} ?>">
+                <div class="form-group">
                     <label>午前の通知時間</label>
-                    <?php echo arrayToSelect("delivery_hour_am", $delivery_hours_am, $user['delivery_hour_am']); ?>
-                    <span class="help-block"><?php echo xss($error['delivery_hour_am'] ?? ''); ?></span>
+                    <?php echo arrayToSelect("delivery_hour_am", $delivery_hours_am, $delivery_hour_am); ?>
                 </div><!-- form-group -->
 
                 <!-- 午後の通知時間設定 -->
-                <div class="form-group <?php if(!empty($error['delivery_hour_pm'])) {echo "has-error";} ?>">
+                <div class="form-group">
                     <label>午後の通知時間</label>
-                    <?php echo arrayToSelect("delivery_hour_pm", $delivery_hours_pm, $user['delivery_hour_pm']); ?>
-                    <span class="help-block"><?php echo xss($error['delivery_hour_pm'] ?? ''); ?></span>
+                    <?php echo arrayToSelect("delivery_hour_pm", $delivery_hours_pm, $delivery_hour_pm); ?>
                 </div><!-- form-group -->
 
                 <div class="form-group">
