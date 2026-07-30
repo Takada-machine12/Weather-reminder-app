@@ -172,14 +172,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             <!-- 更新フォーム -->
             <form method="POST" class="panel panel-default panel-body">
                 <div class="form-group <?php if(!empty($error['user_name'])) {echo "has-error";} ?>">
-                    <label>氏名</label>
+                    <label>氏名<span class="text-danger"> ※必須</span></label>
                     <input type="text" name="user_name" class="form-control" value="<?php echo xss($user_name); ?>" />
                     <span class="help-block"><?php echo xss($error['user_name'] ?? ''); ?></span>
                 </div><!-- form-group -->
 
                 <div class="form-group <?php if(!empty($error['user_email'])) {echo "has-error";} ?>">
-                    <label>メールアドレス</label>
-                    <input type="text" name="user_email" class="form-control" value="<?php echo xss($user_email); ?>" />
+                    <label>メールアドレス<span class="text-danger"> ※必須</span></label>
+                    <input type="email" name="user_email" class="form-control" value="<?php echo xss($user_email); ?>" />
                     <span class="help-block"><?php echo xss($error['user_email'] ?? ''); ?></span>
                 </div><!-- form-group -->
 

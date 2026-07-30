@@ -152,7 +152,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
                     <a class="navbar-brand" href="<?php echo SITE_URL; ?>"><?php echo SERVICE_SHORT_NAME; ?></a>
                     <ul class="nav navbar-nav">
                         <li><a href="./admin_user_news.php">お知らせ登録</a></li>
-                        <li class="active"><a href="./admin_user_list.php">ユーザー登録一覧</a></li>
+                        <li class="active"><a href="./admin_user_list.php">ユーザー登録情報一覧</a></li>
                         <li>
                             <form action="admin_logout.php" method="POST">
                                 <input type="hidden" name="token" value="<?php echo xss($_SESSION['sstoken']); ?>">
@@ -174,17 +174,20 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
             <form method="POST" class="panel panel-default panel-body">
                 <input type="hidden" name="id" value="<?php echo xss($id) ?>" />
-                <div class="form-group">
+                <div class="form-group <?php if(!empty($error['user_name'])) {echo "has-error";} ?>">
+                    <label>氏名<span class="text-danger"> ※必須</span></label>
                     <input type="text" name="user_name" class="form-control" value="<?php echo xss($user_name); ?>" />
                     <span class="help-block"><?php echo xss($error['user_name'] ?? ''); ?></span>
                 </div><!-- form-group -->
 
-                <div class="form-group">
-                    <input type="text" name="user_email" class="form-control" value="<?php echo xss($user_email); ?>" />
+                <div class="form-group <?php if(!empty($error['user_email'])) {echo "has-error";} ?>">
+                    <label>メールアドレス<span class="text-danger"> ※必須</span></label>
+                    <input type="email" name="user_email" class="form-control" value="<?php echo xss($user_email); ?>" />
                     <span class="help-block"><?php echo xss($error['user_email'] ?? ''); ?></span>
                 </div><!-- form-group -->
 
-                <div class="form-group">
+                <div class="form-group <?php if(!empty($error['user_password'])) {echo "has-error";} ?>">
+                    <label>パスワード</label>
                     <input type="password" name="user_password" class="form-control" value="" />
                     <span class="help-block"><?php echo xss($error['user_password'] ?? ''); ?></span>
                 </div><!-- form-group -->
