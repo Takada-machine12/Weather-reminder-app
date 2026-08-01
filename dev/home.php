@@ -56,16 +56,16 @@ setToken();
 $pdo = connectDb();
 
 //SQL(お知らせ情報取得)
-$sql1 = 'select news_text from admin_info';
-$stmt = $pdo->prepare($sql1);
+$admin_news_sql = 'select news_text from admin_info';
+$stmt = $pdo->prepare($admin_news_sql);
 $stmt->execute();
 $admin_news = $stmt->fetch(PDO::FETCH_ASSOC);
 
-//SQL(投稿情報取得)
-$sql2 = 'select cron_message, created_at from cron_log where user_id = :user_id order by created_at desc limit 10';
-$stmt = $pdo->prepare($sql2);
+//SQL(実行ログ取得)
+$log_message_sql = 'select cron_message, created_at from cron_log where user_id = :user_id order by created_at desc limit 10';
+$stmt = $pdo->prepare($log_message_sql);
 $stmt->execute(array(':user_id'=>$user['id']));
-$cron_message = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$cron_log_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
@@ -120,10 +120,10 @@ $cron_message = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     実行ログ
                 </div>
                 <div class="panel-body">
-                    <?php if ($cron_message):?>
-                        <?php foreach($cron_message as $log):?>
-                            <?php echo xss($log['cron_message']); ?><br >
-                            <?php echo xss($log['created_at']); ?><br >
+                    <?php if ($cron_log_list):?>
+                        <?php foreach($cron_log_list as $log):?>
+                            <?php echo xss($log['created_at']); ?>
+                            <?php echo xss($log['cron_message']); ?>
                             <p>-----------------------------------------</p>
                         <?php endforeach; ?>
                     <?php else:?>

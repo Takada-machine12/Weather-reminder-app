@@ -6,6 +6,7 @@ class WeatherApiService
     private $user_id;
     private $city_id;
     private $user_info;
+    private $pref_city;
 
     //コンストラクタ
     //外からの引数を宣言したプロパティにセット(何回も引数として使用するのは面倒なため、クラスの中で保持させる)
@@ -20,19 +21,40 @@ class WeatherApiService
     //外から呼べるようにpublicで設定
     public function run()
     {
+        //開始ログ保存
+        $this->logCronMessage('お天気情報の保存を開始しました。');
+
         //DBから各ユーザの地域情報を取得する処理
         //取得した情報をuser_infoプロパティにセット(配列)
         $this->user_info = $this->getWeatherInfo();
+
+        if ($this->user_info === false) {
+            return false;
+        }
+
+        //登録した地域名を取得
+        $this->pref_city = $this->user_info['prefecture'].' '.$this->user_info['city'];
+
         //お天気APIからお天気情報を取得
         //取得した情報をforecastDataプロパティにセット(APIの情報全体)
         $forecastData = $this->fetchWeatherApiData();
         //お天気情報の実行確認
-        if ($forecastData === false){
+        if ($forecastData === false) {
+            $this->logCronMessage('お天気API取得に失敗しました。');
             //falseの場合はfalseを返し、保存処理は行わない
             return false;
         }
+
         //取得したお天気情報をDBに保存
-        $this->saveForecasts($forecastData);
+        $saved = $this->saveForecasts($forecastData);
+        if ($saved === false) {
+            $this->logCronMessage('お天気情報 '.$this->pref_city.' の保存に失敗しました。');
+            //falseの場合はfalseを返し、保存処理は行わない
+            return false;
+        }
+
+        //終了ログ保存
+        $this->logCronMessage('お天気情報 '.$this->pref_city.' の保存に成功しました。');
     }
 
     //DBから各ユーザの地域情報を取得
@@ -260,6 +282,24 @@ class WeatherApiService
         }
 
         return true;
+    }
+
+    //実行ログをDBに保存
+    private function logCronMessage($message)
+    {
+        $log_save_sql = 'insert into cron_log
+                        (
+                        user_id, cron_message, created_at
+                        )
+                        values
+                        (
+                        :user_id, :cron_message, now()
+                        )';
+        $stmt = $this->pdo->prepare($log_save_sql);
+        $stmt->execute(array(
+                    ':user_id'=>$this->user_id, 
+                    ':cron_message'=>$message
+                ));
     }
 }
 ?>
