@@ -67,6 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                 <table class="table table-bordered table-striped" width="100%" border="1">
                     <tr>
                         <th>地域</th>
+                        <th>予報日</th>
                         <th>日付</th>
                         <th>天気</th>
                         <th>最高気温</th>
@@ -77,12 +78,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                         <th>降水確率(18時-24時)</th>
                         <th>風向き</th>
                         <th>風速</th>
-                        <th>予報日</th>
                     </tr>
                     <?php foreach($weather_info as $weather): ?>
                         <tr>
                             <td><?php echo xss($weather['prefecture'].$weather['city']); ?></td>
                             <td><?php echo xss(displayWeatherValue($weather['date_label'])); ?></td>
+                            <td><?php echo xss(displayWeatherValue($weather['date'])); ?></td>
                             <td><?php echo xss(displayWeatherValue($weather['weather'])); ?></td>
                             <td><?php echo xss(displayTemperature($weather['max_temperature'])); ?></td>
                             <td><?php echo xss(displayTemperature($weather['min_temperature'])); ?></td>
@@ -92,7 +93,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                             <td><?php echo xss(displayWeatherValue($weather['precipitation_t18_24'])); ?></td>
                             <td><?php echo xss(displayWeatherValue($weather['wind_direction'])); ?></td>
                             <td><?php echo xss(displayWeatherValue($weather['wind_speed'])); ?></td>
-                            <td><?php echo xss(displayWeatherValue($weather['date'])); ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </table>
