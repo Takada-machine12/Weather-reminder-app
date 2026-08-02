@@ -22,8 +22,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 
     //DB接続
     $pdo = connectDb();
-    //SQL
-    $sql = 'select * from weather_setting where user_id = :user_id order by created_at';
+    //SQL(最新データのみ表示)
+    $sql = 'select * from weather_setting where user_id = :user_id and date >= current_date() order by city_id, date';
     $stmt = $pdo->prepare($sql);
     $stmt->execute(array(':user_id'=>$user['id']));
     $weather_info = $stmt->fetchAll(PDO::FETCH_ASSOC);

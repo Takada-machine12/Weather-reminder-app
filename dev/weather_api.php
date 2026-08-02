@@ -147,8 +147,26 @@ class WeatherApiService
             //風向き
             $wind_direction = $forecast->detail->wind;
 
-            //SQL
-            $weather_update = 'update weather_setting
+            //まず「該当の日付のレコード」または「date is NULL のレコード」が存在するか確認
+            $check_sql = 'select id, date 
+                          from weather_setting 
+                          where user_id = :user_id 
+                            and city_id = :city_id 
+                            and (date = :date or date is NULL) 
+                          order by (case when date = :date_order then 1 when date is NULL then 2 else 3 end) 
+                          limit 1';
+            $stmt = $this->pdo->prepare($check_sql);
+            $stmt->execute(array(
+                            ':user_id'=>$this->user_id,
+                            ':city_id'=>$this->city_id,
+                            ':date'=>$date,
+                            ':date_order'=>$date
+                        ));
+            $target_record = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($target_record) {
+                //同日のデータ、または date is NULL のレコードが存在する場合は UPDATE
+                $weather_update = 'update weather_setting
                                     set
                                     weather = :weather,
                                     min_temperature = :min_temperature,
@@ -167,117 +185,64 @@ class WeatherApiService
                                     date = :date,
                                     date_label = :date_label,
                                     updated_at = now()
-                                    where user_id = :user_id
-                                    and city_id = :city_id
-                                    and date is NULL
-                                    ';
-            $stmt = $this->pdo->prepare($weather_update);
-            $stmt->execute(array(
-                    ':weather'=>$weather,
-                    ':min_temperature'=>$min_temp,
-                    ':max_temperature'=>$max_temp,
-                    ':precipitation_t00_06'=>$chance_of_rain_0006,
-                    ':precipitation_t06_12'=>$chance_of_rain_0612,
-                    ':precipitation_t12_18'=>$chance_of_rain_1218,
-                    ':precipitation_t18_24'=>$chance_of_rain_1824,
-                    ':wind_speed'=>$wind_speed,
-                    ':wind_direction'=>$wind_direction,
-                    ':public_time'=>$public_time,
-                    ':public_time_formatted'=>$public_time_formatted,
-                    ':headline'=>$head_line_text,
-                    ':bodytext'=>$body_text,
-                    ':text'=>$text,
-                    ':date'=>$date,
-                    ':date_label'=>$date_label,
-                    ':user_id'=>$this->user_id,
-                    ':city_id'=>$this->city_id
-                ));
-
-            //date=NULLのレコードがない場合は同日のレコードを更新
-            if ($stmt->rowCount() === 0) {
-                $weather_today = 'update weather_setting
-                                    set
-                                    weather = :weather,
-                                    min_temperature = :min_temperature,
-                                    max_temperature = :max_temperature,
-                                    precipitation_t00_06 = :precipitation_t00_06,
-                                    precipitation_t06_12 = :precipitation_t06_12,
-                                    precipitation_t12_18 = :precipitation_t12_18,
-                                    precipitation_t18_24 = :precipitation_t18_24,
-                                    wind_speed = :wind_speed,
-                                    wind_direction = :wind_direction,
-                                    public_time = :public_time,
-                                    public_time_formatted = :public_time_formatted,
-                                    headline = :headline,
-                                    bodytext = :bodytext,
-                                    text = :text,
-                                    date = :set_date,
-                                    date_label = :date_label,
-                                    updated_at = now()
-                                    where user_id = :user_id
-                                    and city_id = :city_id
-                                    and date = :where_date
-                                    ';
-            $stmt = $this->pdo->prepare($weather_today);
-            $stmt->execute(array(
-                    ':weather'=>$weather,
-                    ':min_temperature'=>$min_temp,
-                    ':max_temperature'=>$max_temp,
-                    ':precipitation_t00_06'=>$chance_of_rain_0006,
-                    ':precipitation_t06_12'=>$chance_of_rain_0612,
-                    ':precipitation_t12_18'=>$chance_of_rain_1218,
-                    ':precipitation_t18_24'=>$chance_of_rain_1824,
-                    ':wind_speed'=>$wind_speed,
-                    ':wind_direction'=>$wind_direction,
-                    ':public_time'=>$public_time,
-                    ':public_time_formatted'=>$public_time_formatted,
-                    ':headline'=>$head_line_text,
-                    ':bodytext'=>$body_text,
-                    ':text'=>$text,
-                    ':set_date'=>$date,
-                    ':where_date'=>$date,
-                    ':date_label'=>$date_label,
-                    ':user_id'=>$this->user_id,
-                    ':city_id'=>$this->city_id
-                ));
-                //上記結果で、同日のデータも存在しない場合は新規登録
-                if ($stmt->rowCount() === 0) {
-                    $weather_insert = 'insert into weather_setting 
-                                    ( 
-                                    user_id,prefecture,city,city_id,weather,min_temperature,max_temperature,precipitation_t00_06,
-                                    precipitation_t06_12,precipitation_t12_18, precipitation_t18_24,wind_speed,wind_direction,public_time,
-                                    public_time_formatted,headline, bodytext,text,date,date_label,created_at,updated_at 
-                                    ) 
-                                    values 
-                                    ( 
-                                    :user_id,:prefecture,:city,:city_id,:weather,:min_temperature,:max_temperature,:precipitation_t00_06,
-                                    :precipitation_t06_12,:precipitation_t12_18, :precipitation_t18_24,:wind_speed,:wind_direction,:public_time,
-                                    :public_time_formatted,:headline, :bodytext,:text,:date,:date_label,now(),now() 
-                                    )';
-                    $stmt = $this->pdo->prepare($weather_insert);
-                    $stmt->execute(array( 
-                                    ':user_id'=>$this->user_id, 
-                                    ':prefecture'=>$this->user_info['prefecture'], 
-                                    ':city'=>$this->user_info['city'],
-                                    ':city_id'=>$this->city_id,
-                                    ':weather'=>$weather, 
-                                    ':min_temperature'=>$min_temp, 
-                                    ':max_temperature'=>$max_temp, 
-                                    ':precipitation_t00_06'=>$chance_of_rain_0006, 
-                                    ':precipitation_t06_12'=>$chance_of_rain_0612, 
-                                    ':precipitation_t12_18'=>$chance_of_rain_1218, 
-                                    ':precipitation_t18_24'=>$chance_of_rain_1824, 
-                                    ':wind_speed'=>$wind_speed, 
-                                    ':wind_direction'=>$wind_direction, 
-                                    ':public_time'=>$public_time, 
-                                    ':public_time_formatted'=>$public_time_formatted, 
-                                    ':headline'=>$head_line_text, 
-                                    ':bodytext'=>$body_text, 
-                                    ':text'=>$text, 
-                                    ':date'=>$date,
-                                    ':date_label'=>$date_label
-                    ));
-                }
+                                    where id = :id';
+                $stmt = $this->pdo->prepare($weather_update);
+                $stmt->execute(array(
+                                ':weather'=>$weather,
+                                ':min_temperature'=>$min_temp,
+                                ':max_temperature'=>$max_temp,
+                                ':precipitation_t00_06'=>$chance_of_rain_0006,
+                                ':precipitation_t06_12'=>$chance_of_rain_0612,
+                                ':precipitation_t12_18'=>$chance_of_rain_1218,
+                                ':precipitation_t18_24'=>$chance_of_rain_1824,
+                                ':wind_speed'=>$wind_speed,
+                                ':wind_direction'=>$wind_direction,
+                                ':public_time'=>$public_time,
+                                ':public_time_formatted'=>$public_time_formatted,
+                                ':headline'=>$head_line_text,
+                                ':bodytext'=>$body_text,
+                                ':text'=>$text,
+                                ':date'=>$date,
+                                ':date_label'=>$date_label,
+                                ':id'=>$target_record['id']
+                            ));
+            } else {
+                //どちらも存在しない場合（2日目・3日目の予報データなど）は INSERT
+                $weather_insert = 'insert into weather_setting 
+                                ( 
+                                  user_id, prefecture, city, city_id, weather, min_temperature, max_temperature, precipitation_t00_06,
+                                  precipitation_t06_12, precipitation_t12_18, precipitation_t18_24, wind_speed, wind_direction, public_time,
+                                  public_time_formatted, headline, bodytext, text, date, date_label, created_at, updated_at 
+                                ) 
+                                values 
+                                ( 
+                                  :user_id, :prefecture, :city, :city_id, :weather, :min_temperature, :max_temperature, :precipitation_t00_06,
+                                  :precipitation_t06_12, :precipitation_t12_18, :precipitation_t18_24, :wind_speed, :wind_direction, :public_time,
+                                  :public_time_formatted, :headline, :bodytext, :text, :date, :date_label, now(), now() 
+                                )';
+                $stmt = $this->pdo->prepare($weather_insert);
+                $stmt->execute(array( 
+                                ':user_id'=>$this->user_id, 
+                                ':prefecture'=>$this->user_info['prefecture'], 
+                                ':city'=>$this->user_info['city'],
+                                ':city_id'=>$this->city_id,
+                                ':weather'=>$weather, 
+                                ':min_temperature'=>$min_temp, 
+                                ':max_temperature'=>$max_temp, 
+                                ':precipitation_t00_06'=>$chance_of_rain_0006, 
+                                ':precipitation_t06_12'=>$chance_of_rain_0612, 
+                                ':precipitation_t12_18'=>$chance_of_rain_1218, 
+                                ':precipitation_t18_24'=>$chance_of_rain_1824, 
+                                ':wind_speed'=>$wind_speed, 
+                                ':wind_direction'=>$wind_direction, 
+                                ':public_time'=>$public_time, 
+                                ':public_time_formatted'=>$public_time_formatted, 
+                                ':headline'=>$head_line_text, 
+                                ':bodytext'=>$body_text, 
+                                ':text'=>$text, 
+                                ':date'=>$date,
+                                ':date_label'=>$date_label
+                            ));
             }
         }
 

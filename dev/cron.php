@@ -12,8 +12,8 @@ $user_list_sql = 'select * from users';
 $stmt = $pdo->prepare($user_list_sql);
 $stmt->execute();
 $user_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
-$current_hour = (int)date('G');
-$isMorningUpdate = ($current_hour === 8);
+$current_hour = date('H:i');
+$isMorningUpdate = ($current_hour === '20:38');
 
 //1ユーザずつ取得
 foreach ($user_list as $user) {
