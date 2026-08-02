@@ -1,6 +1,9 @@
 <?php
 require_once('config.php');
 require_once('functions.php');
+require_once('weather_api.php');
+
+date_default_timezone_set('Asia/Tokyo');
 
 //DB接続
 $pdo = connectDb();
