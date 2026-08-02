@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         <div class="nav navbar-inverse navbar-fixed-top">
             <div class="navbar-inner">
                 <div class="container">
-                    <a class="navbar-brand" href="<?php echo SITE_URL; ?>"><?php echo SERVICE_SHORT_NAME; ?></a>
+                    <a class="navbar-brand" href="<?php echo SITE_URL.'/admin_home.php'; ?>"><?php echo SERVICE_SHORT_NAME; ?></a>
                     <ul class="nav navbar-nav">
                         <li><a href="./admin_user_news.php">お知らせ登録</a></li>
                         <li class="active"><a href="./admin_user_list.php">ユーザー登録情報一覧</a></li>

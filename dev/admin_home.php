@@ -35,7 +35,7 @@ setToken();
         <div class="nav navbar-inverse navbar-fixed-top">
             <div class="navbar-inner">
                 <div class="container">
-                    <a class="navbar-brand" href="<?php echo SITE_URL; ?>"><?php echo SERVICE_SHORT_NAME; ?></a>
+                    <a class="navbar-brand" href="<?php echo SITE_URL.'/admin_home.php'; ?>"><?php echo SERVICE_SHORT_NAME; ?></a>
                     <ul class="nav navbar-nav">
                         <li>
                             <form action="admin_logout.php" method="POST">

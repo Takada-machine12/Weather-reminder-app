@@ -16,20 +16,20 @@ create table weather_setting (                                 -- Weather TBL
     ,prefecture varchar(50) not null                           -- 都道府県
     ,city varchar(100) not null                                -- 市区町村
     ,city_id int not null                                      -- 地域のID
-    ,weather varchar(10) null                                  -- 天気(晴れ、曇り、雨、大雨、雷、雪、雹、台風etc...)
+    ,weather varchar(50) null                                  -- 天気(晴れ、曇り、雨、大雨、雷、雪、雹、台風etc...)
     ,min_temperature int null                                  -- 最低気温
     ,max_temperature int null                                  -- 最高気温
     ,precipitation_t00_06 varchar(100) null                    -- 降水確率(0時~6時までの降水確率：6%など)
     ,precipitation_t06_12 varchar(100) null                    -- 降水確率(6時~12時までの降水確率)
     ,precipitation_t12_18 varchar(100) null                    -- 降水確率(12時~18時までの降水確率)
     ,precipitation_t18_24 varchar(100) null                    -- 降水確率(18時~24時までの降水確率)
-    ,wind_speed varchar(50) null                               -- 風速(風速0.5メートルなど)
-    ,wind_direction varchar(10) null                           -- 風向き(北の風)
+    ,wind_speed varchar(100) null                              -- 風速(風速0.5メートルなど)
+    ,wind_direction varchar(100) null                          -- 風向き(北の風)
     ,public_time datetime null                                 -- 天気概況文の発表時刻(ISO8601 形式 / 例・2020-09-01T04:52:00+09:00)
     ,public_time_formatted datetime null                       -- 天気概況文の発表時刻(例・2020/09/01 04:52:00)
     ,headline varchar(255) null                                -- 天気概況文(見出しのみ)
-    ,bodytext varchar(255) null                                -- 天気概況文(本文のみ)
-    ,text varchar(255) null                                    -- 天気概況文
+    ,bodytext longtext null                                    -- 天気概況文(本文のみ)
+    ,text longtext null                                        -- 天気概況文
     ,date date null                                            -- 予報日(YYYY-MM-DD形式)
     ,date_label varchar(10) null                               -- 予報日(今日、明日、明後日のいずれか)
     ,created_at datetime not null default current_timestamp()  -- 作成日時
