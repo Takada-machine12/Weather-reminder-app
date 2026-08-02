@@ -1,7 +1,7 @@
 <?php
 //Session宣言
 session_start();
-require_once('config_local.php');
+require_once('config.php');
 require_once('functions.php');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

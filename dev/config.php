@@ -1,14 +1,13 @@
 <?php
-define('SERVICE_NAME','お天気アプリ自動取得');
-define('SERVICE_SHORT_NAME','お天気アプリ');
-define('COPYRIGHT','&copy; TKD');
-
-if (file_exists(__DIR__.'/config_local.php')) { // 絶対パス
-    // ファイルが存在すれば、開発用ファイルを読み込む
-    require_once(__DIR__.'/config_local.php');
+if (file_exists(__DIR__.'/config_prod.php')) { // 絶対パス
+    // ファイルが存在すれば、本番用ファイルを読み込む
+    require_once(__DIR__.'/config_prod.php');
 } else {
     // ファイルが存在しなければ、ダミー用変数を設定
     //GitHub用のダミー値設定
+    define('SERVICE_NAME','お天気アプリ自動取得');
+    define('SERVICE_SHORT_NAME','お天気アプリ');
+    define('COPYRIGHT','&copy; TKD');
     define('SITE_URL','サイトURL');
     define('HOST','ホスト名');
     define('USER','ユーザ名');
