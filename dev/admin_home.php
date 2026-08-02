@@ -22,7 +22,7 @@ setToken();
 <html lang="ja">
     <head>
         <meta charset="utf-8" />
-        <title>管理者HOMEページ | <?php echo SERVICE_NAME; ?></title>
+        <title>管理者MENUページ | <?php echo SERVICE_NAME; ?></title>
         <meta name="description" content="登録した地域のお天気情報を自動で取得、通知できるシステム。自動投稿システム" />
         <meta name="keywords" content="自動通知" />
         <link href="../css/bootstrap.min.css" rel="stylesheet">
@@ -49,7 +49,7 @@ setToken();
         </div><!-- navbar-inverse -->
 
         <div class="container">
-            <h1>HOME</h1>
+            <h1>MENU</h1>
 
             <div class="list-group">
                 <a href="admin_user_news.php" class="list-group-item">
