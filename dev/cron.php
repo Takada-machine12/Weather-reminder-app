@@ -13,7 +13,7 @@ $stmt = $pdo->prepare($user_list_sql);
 $stmt->execute();
 $user_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
 $current_hour = date('H:i');
-$isMorningUpdate = ($current_hour === '20:38');
+$isMorningUpdate = ($current_hour === '08:00');
 
 //1ユーザずつ取得
 foreach ($user_list as $user) {
