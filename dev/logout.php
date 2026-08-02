@@ -14,8 +14,15 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 //CSRF対策
 checkToken();
 
+//Session情報からuser_idを取得
+$user_id = $_SESSION['USER']['id'] ?? null;
+
+//ログアウト時にCookieがあればそれで削除
 if (isset($_COOKIE['WEATHER'])) {
     delete_auto_login($_COOKIE['WEATHER']);
+//Cookieが無ければ、今のログインユーザのidで削除
+} elseif ($user_id !== null) {
+    delete_auto_login_by_user_id($user_id);
 }
 
 //セッション削除
