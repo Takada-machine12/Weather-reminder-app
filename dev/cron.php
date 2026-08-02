@@ -12,8 +12,8 @@ $user_list_sql = 'select * from users';
 $stmt = $pdo->prepare($user_list_sql);
 $stmt->execute();
 $user_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
-$current_hour = date('H:i');
-$isMorningUpdate = ($current_hour === '08:00');
+$current_hour = (int)date('G');
+$isMorningUpdate = ($current_hour === 8);
 
 //1ユーザずつ取得
 foreach ($user_list as $user) {
@@ -41,12 +41,17 @@ foreach ($user_list as $user) {
     }
     
     //通知時間の場合
-    if ($delivery_hour_am === $current_hour || $delivery_hour_pm === $current_hour) {
+    if ((int)$delivery_hour_am === $current_hour || (int)$delivery_hour_pm === $current_hour) {
         //DBから3日間のお天気情報を取得
-        $weather_info_sql = 'select * from weather_setting where user_id = :user_id order by city';
+        $weather_info_sql = 'select * from weather_setting where user_id = :user_id and date >= current_date() order by city, date';
         $stmt = $pdo->prepare($weather_info_sql);
         $stmt->execute(array(':user_id'=>$user_id));
         $weathers = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        //もし対象データがなければメール送信スキップ
+        if (empty($weathers)) {
+            continue;
+        }
 
         //メール送信準備
         mb_language('japanese');
