@@ -157,6 +157,15 @@ function delete_auto_login($c_key) {
     ]);
 }
 
+//自動ログイン後のログアウト時にCookieがない場合の削除処理
+function delete_auto_login_by_user_id($user_id) {
+    $pdo = connectDb();
+    $sql = 'delete from auto_login where user_id = :user_id';
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(array(':user_id'=>$user_id));
+    unset($pdo);
+}
+
 //天気情報(NULLもしくは意図的なデータ無表記を統一)
 function displayWeatherValue($value) {
     if ($value === null || $value === '--%' || $value === '--') {
