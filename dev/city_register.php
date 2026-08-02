@@ -54,40 +54,67 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     checkToken();
 
     $pref_no = (int)($_POST['pref'] ?? 99); //デフォルトは99
-    $city = $cities[$pref_no] ?? 99;
+    $city = $cities[99];
 
     //「決定」ボタンと「登録」ボタンで処理内容を分ける
+    //「決定」ボタン押下時の処理
     if (isset($_POST['select'])) {
-        //「決定」ボタン押下時、都道府県Noで市区町村名を逆引きで取得
-        $city = $cities[$pref_no];
-    } elseif (isset($_POST['register'])) {
-        //登録前に存在チェック
-        $sql_cnt = 'select count(*) from weather_setting where user_id = :user_id and city_id = :city_id';
-        $stmt = $pdo->prepare($sql_cnt);
-        $stmt->execute(array(':user_id'=>$user['id'],':city_id'=>$_POST['city']));
-        $cnt = (int)$stmt->fetchColumn();
-        
-        if ($cnt === 0) {
-            //「登録」ボタン押下時、DBに情報を登録
-            //SQL
-            $sql = 'insert into weather_setting (user_id, prefecture, city, city_id, created_at, updated_at)
-                    values(:user_id, :prefecture, :city, :city_id, now(), now())';
-            $stmt = $pdo->prepare($sql);
-            $stmt->execute(array(
-                            ':user_id'=>$user['id'],
-                            ':prefecture'=>$prefectures[$pref_no],
-                            ':city'=>$cities[$pref_no][$_POST['city']],
-                            ':city_id'=>$_POST['city']
-                        ));
 
-            //天気情報取得関数呼び出し
-            //DBへデータを格納
-            $service = new WeatherApiService($user['id'], $_POST['city'], $pdo);
-            $service->run();
-
-            $complete_message = '地域の登録が完了しました。';
+        //都道府県を選ばずに「決定」ボタンを押した時
+        if ($pref_no === 99) {
+            $error['prefecture'] = '地域を選択してください。';
         } else {
-            $error['register_city'] = 'この地域は既に登録されています。';
+            //「決定」ボタン押下時、都道府県Noで市区町村名を逆引きで取得
+            $city = $cities[$pref_no] ?? $cities[99];
+
+            //「決定」ボタンを押したことをSessionに保存
+            $_SESSION['city_selected'] = true;
+        }
+    } elseif (isset($_POST['register'])) {
+        //「登録」ボタン押下時の処理
+        //都道府県未選択の状態で「登録」ボタンを押した時
+        if ($pref_no === 99) {
+            $error['prefecture'] = '地域を選択してください。';
+        } elseif (empty($_SESSION['city_selected'])) {
+            $error['prefecture'] = '決定ボタンを押してください。';
+        } else {
+            $city_id = $_POST['city'] ?? '';
+
+            //市区町村が未選択または存在しない場合の処理
+            if ($city_id === '' || !isset($cities[$pref_no][$city_id])) {
+                $error['city'] = '決定ボタンを押してください。';
+            } else {
+                //登録前に存在チェック
+                $sql_cnt = 'select count(*) from weather_setting where user_id = :user_id and city_id = :city_id';
+                $stmt = $pdo->prepare($sql_cnt);
+                $stmt->execute(array(':user_id'=>$user['id'],':city_id'=>$city_id));
+                $cnt = (int)$stmt->fetchColumn();
+                
+                if ($cnt === 0) {
+                    //「登録」ボタン押下時、DBに情報を登録
+                    //SQL
+                    $sql = 'insert into weather_setting (user_id, prefecture, city, city_id, created_at, updated_at)
+                            values(:user_id, :prefecture, :city, :city_id, now(), now())';
+                    $stmt = $pdo->prepare($sql);
+                    $stmt->execute(array(
+                                    ':user_id'=>$user['id'],
+                                    ':prefecture'=>$prefectures[$pref_no],
+                                    ':city'=>$cities[$pref_no][$city_id],
+                                    ':city_id'=>$city_id
+                                ));
+
+                    //天気情報取得関数呼び出し
+                    //DBへデータを格納
+                    $service = new WeatherApiService($user['id'], $city_id, $pdo);
+                    $service->run();
+
+                    //「決定」ボタンを押した情報を削除
+                    unset($_SESSION['city_selected']);
+                    $complete_message = '地域の登録が完了しました。';
+                } else {
+                    $error['register_city'] = 'この地域は既に登録されています。再度決定ボタンを押して異なる地域を選んでください。';
+                }
+            }
         }
     }
 }
@@ -179,7 +206,7 @@ unset($pdo);
                                 <form action="city_delete.php" method="POST" style="margin:0;">
                                     <input type="hidden" name="city_id" value="<?php echo xss($city['city_id']);?>">
                                     <input type="hidden" name="token" value="<?php echo xss($_SESSION['sstoken']);?>">
-                                    <input type="submit" value="削除" class="btn btn-danger bnt-sm">
+                                    <input type="submit" class="btn btn-danger bnt-sm"  value="削除"  />
                                 </form>
                             </td>
                         </tr>
