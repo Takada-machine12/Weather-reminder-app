@@ -2,6 +2,14 @@
 //ファイルをインポート
 require_once('config.php');
 require_once('functions.php');
+
+//Session宣言
+session_start();
+
+if (!isset($_SESSION['ADMIN_USER'])) {
+    header('Location:'.SITE_URL.'/index.php');
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="ja">

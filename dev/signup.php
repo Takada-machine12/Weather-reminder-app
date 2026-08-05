@@ -66,10 +66,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         //getUser関数で検索
         $user = getUser($user_email, $pdo);
 
-        //ユーザ情報をSessionに保存
-        $_SESSION['USER'] = $user;
         //Session固定攻撃対策(ID書き換え)
         session_regenerate_id(true);
+        //ユーザ情報をSessionに保存
+        $_SESSION['USER'] = $user;
         //DB接続終了
         unset($pdo);
 

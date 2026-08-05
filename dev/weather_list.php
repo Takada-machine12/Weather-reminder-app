@@ -55,7 +55,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                         <li class="active"><a href="./weather_list.php">お天気情報一覧</a></li>
                         <li><a href="./register.php">通知時間設定</a></li>
                         <li><a href="./user_edit.php">ユーザー情報設定</a></li>
-                        <li><a href="./logout.php">ログアウト</a></li>
+                        <li>
+                            <form action="logout.php" method="POST">
+                                <input type="hidden" name="token" value="<?php echo xss($_SESSION['sstoken']); ?>">
+                                <input type="submit" value="ログアウト" class="btn btn-link navbar-btn">
+                            </form>
+                        </li>
                     </ul><!-- ul -->
                 </div><!-- container -->
             </div><!-- navbar-inner -->

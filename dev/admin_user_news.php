@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     $sql = 'select news_text from admin_info where id = :id';
     $stmt = $pdo->prepare($sql);
     $stmt->execute(array(':id'=>$admin_user['id']));
-    $news_text = $stmt->fetch();
+    $news_text = $stmt->fetch(PDO::FETCH_ASSOC);
 
     unset($pdo);
 } else {
