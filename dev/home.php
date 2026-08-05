@@ -156,6 +156,6 @@ $cron_log_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <footer class="footer">
                 <p><?php echo COPYRIGHT; ?></p>
             </footer><!-- footer -->
-        </textarea><!-- container -->
+        </div><!-- container -->
     </body>
 </html>
