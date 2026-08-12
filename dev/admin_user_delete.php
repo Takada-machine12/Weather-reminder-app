@@ -23,9 +23,9 @@ try {
     //トランザクション
     $pdo->beginTransaction();
     //SQL
-    //usersTBLから削除
-    $sql_delete_user = 'delete from users where id = :id';
-    $stmt = $pdo->prepare($sql_delete_user);
+    //cron_logTBLから削除
+    $sql_delete_cron = 'delete from cron_log where user_id = :id';
+    $stmt = $pdo->prepare($sql_delete_cron);
     $stmt->execute(array(':id'=>$id));
 
     //weather_settingTBLから削除
@@ -33,9 +33,9 @@ try {
     $stmt = $pdo->prepare($sql_delete_weather);
     $stmt->execute(array(':id'=>$id));
 
-    //cron_logTBLから削除
-    $sql_delete_cron = 'delete from cron_log where user_id = :id';
-    $stmt = $pdo->prepare($sql_delete_cron);
+    //usersTBLから削除
+    $sql_delete_user = 'delete from users where id = :id';
+    $stmt = $pdo->prepare($sql_delete_user);
     $stmt->execute(array(':id'=>$id));
 
     //全ての処理が問題なければ実行
