@@ -18,7 +18,7 @@ $user = $_SESSION['USER'];
 
 $id = (int)($_POST['id'] ?? 0);
 
-if ($user['id'] !== $id) {
+if ((int)$user['id'] !== $id) {
     echo '<html><head><meta charset="utf-8"></head><body>不正なアクセスです。</body></html>';
     exit;
 }
@@ -30,9 +30,9 @@ try {
     //トランザクション
     $pdo->beginTransaction();
     //SQL
-    //usersTBLから削除
-    $sql1 = 'delete from users where id = :id';
-    $stmt = $pdo->prepare($sql1);
+    //cron_logTBLから削除
+    $sql3 = 'delete from cron_log where user_id = :id';
+    $stmt = $pdo->prepare($sql3);
     $stmt->execute(array(':id'=>$id));
 
     //weather_settingTBLから削除
@@ -40,9 +40,9 @@ try {
     $stmt = $pdo->prepare($sql2);
     $stmt->execute(array(':id'=>$id));
 
-    //cron_logTBLから削除
-    $sql3 = 'delete from cron_log where user_id = :id';
-    $stmt = $pdo->prepare($sql3);
+    //usersTBLから削除
+    $sql1 = 'delete from users where id = :id';
+    $stmt = $pdo->prepare($sql1);
     $stmt->execute(array(':id'=>$id));
 
     //全ての処理が問題なければ実行
